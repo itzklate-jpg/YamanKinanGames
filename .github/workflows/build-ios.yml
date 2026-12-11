@@ -7,6 +7,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           lfs: true
+      - name: Skip symbol processing
+        working-directory: YamanKinan_IOS
+        run: |
+          printf '#!/bin/sh\nexit 0\n' > process_symbols.sh
+          printf '#!/bin/sh\nexit 0\n' > process_symbols_il2cpp.sh
+          chmod +x process_symbols.sh process_symbols_il2cpp.sh usymtool usymtoolarm64 || true
       - name: Build unsigned app
         working-directory: YamanKinan_IOS
         run: |
