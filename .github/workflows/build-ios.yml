@@ -5,6 +5,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
       - name: Build unsigned app
         working-directory: YamanKinan_IOS
         run: |
